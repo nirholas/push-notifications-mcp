@@ -330,3 +330,42 @@ Pass the result of the browser's `pushManager.subscribe().toJSON()` to `register
     <a href="https://three.ws">Website</a> · <a href="https://three.ws/changelog">Changelog</a> · <a href="https://github.com/nirholas/three.ws">GitHub</a>
   </sub>
 </p>
+
+<!-- three.ws:growth -->
+## Support the project
+
+If push-notifications-mcp saves you time, **[star it on GitHub](https://github.com/nirholas/push-notifications-mcp)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
+
+Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp) · [Share on Bluesky](https://bsky.app/intent/compose?text=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events%20https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp&t=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp&title=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events)
+
+## Built for AI agents too
+
+Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/push-notifications-mcp` and it has the context it needs.
+
+## More from the same author
+
+- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme): the full catalog, grouped by topic
+- [three.ws](https://three.ws): the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments
+- Questions or ideas: [open an issue](https://github.com/nirholas/push-notifications-mcp/issues) or [start a discussion](https://github.com/nirholas/push-notifications-mcp/discussions)
+
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=nirholas/push-notifications-mcp)](https://github.com/nirholas/push-notifications-mcp/graphs/contributors)
+
+## Star history
+
+[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/push-notifications-mcp&type=Date)](https://www.star-history.com/#nirholas/push-notifications-mcp&Date)
+
+<!-- /three.ws:growth -->
+
+<!-- three.ws:ecosystem -->
+## Part of three.ws
+
+[three.ws](https://three.ws) is a platform for 3D AI agents with Solana wallets: avatars, a skill marketplace, x402 payments and more than seventy MCP servers. `@three-ws/notifications-mcp` is one package from it.
+
+- Documentation site: https://nirholas.github.io/push-notifications-mcp/
+- npm: https://www.npmjs.com/package/@three-ws/notifications-mcp
+- Canonical source: https://github.com/nirholas/three.ws (this repository is a generated mirror of `packages/notifications-mcp`)
+- Agent-readable summary: [llms.txt](./llms.txt) and [AGENTS.md](./AGENTS.md)
+- Issues and ideas: https://github.com/nirholas/push-notifications-mcp/issues
+<!-- /three.ws:ecosystem -->
