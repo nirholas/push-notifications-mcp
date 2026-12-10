@@ -4,7 +4,7 @@
 
 <h1 align="center">@three-ws/notifications-mcp</h1>
 
-<p align="center"><strong>Your three.ws notification inbox, delivery preferences, and Web Push devices — from any AI agent.</strong></p>
+<p align="center"><strong>Your three.ws notification inbox, delivery preferences, and Web Push devices, from any AI agent.</strong></p>
 
 <p align="center">
   <a href="https://www.npmjs.com/package/@three-ws/notifications-mcp"><img alt="npm" src="https://img.shields.io/npm/v/@three-ws/notifications-mcp?logo=npm&color=cb3837"></a>
@@ -26,7 +26,7 @@
 
 ---
 
-> A [Model Context Protocol](https://modelcontextprotocol.io) server that gives an AI assistant its own three.ws **notification inbox + delivery control** over stdio. Read inbound events (pump/market alerts, sales & earnings, purchase receipts, social mentions, IRL interactions, account/security notices), mark them read, tune the per-category → per-channel delivery matrix, and register Web Push devices — all live, all account-scoped.
+> `@three-ws/notifications-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that gives an AI assistant, and the developer running it, its own three.ws **notification inbox and delivery control** over stdio. It reads inbound events (pump/market alerts, sales & earnings, purchase receipts, social mentions, IRL interactions, account/security notices), marks them read, tunes the per-category, per-channel delivery matrix, and registers Web Push devices. Everything is live and scoped to one three.ws account.
 
 ## Why
 
@@ -46,7 +46,7 @@ Or run with `npx` (no install):
 THREE_WS_API_KEY=sk_live_… npx @three-ws/notifications-mcp
 ```
 
-Node 20+. Two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`).
+Node `^22.20.0` or `>=24.5.0` (the `engines` range in `package.json`). Two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`).
 
 ## Quick start
 
@@ -56,7 +56,7 @@ Node 20+. Two runtime dependencies (`@modelcontextprotocol/sdk`, `zod`).
 claude mcp add notifications -e THREE_WS_API_KEY=sk_live_… -- npx -y @three-ws/notifications-mcp
 ```
 
-**Claude Desktop / Cursor / any MCP client** — add to your MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`, `.mcp.json`):
+**Claude Desktop / Cursor / any MCP client**: add to your MCP config (`claude_desktop_config.json`, `.cursor/mcp.json`, `.mcp.json`):
 
 ```json
 {
@@ -286,6 +286,29 @@ A failed tool call returns an MCP error result (`isError: true`) whose text is a
 
 Reads are always safe to retry. The writes are idempotent by design (`mark_read`, `set_preferences`, `register_push_device`, `unregister_push_device` re-run to the same state) — only `delete_notification` is not, and a repeat simply returns not-found.
 
+## FAQ
+
+### How do I connect the three.ws notification inbox to Claude Code, Claude Desktop or Cursor?
+Run `claude mcp add notifications -e THREE_WS_API_KEY=sk_live_... -- npx -y @three-ws/notifications-mcp` for Claude Code. For Claude Desktop or Cursor, add an `mcpServers` entry that runs `npx -y @three-ws/notifications-mcp` with `THREE_WS_API_KEY` in its `env`. Restart the client and the seven tools appear.
+
+### Does notifications-mcp need an API key?
+Yes. Every notification and push endpoint is account-scoped, so the server sends a three.ws API key (`sk_live_...` or `sk_test_...`) or an OAuth access token as a Bearer credential. Set it as `THREE_WS_API_KEY` (aliases `THREE_WS_TOKEN` and `THREE_WS_BEARER`). The server starts and lists its tools without one, but a tool call fails with `missing_credential`.
+
+### Can it read or change another user's notifications?
+No. Each call is made as the account that owns the credential, and the API returns 401 without a valid one. The credential grants full read and write over that account's inbox and delivery settings, so treat it like a password.
+
+### Which of the seven tools change data or cannot be undone?
+`list_notifications` and `get_preferences` are read-only. `mark_read`, `set_preferences` and `register_push_device` write but are idempotent. `delete_notification` permanently removes a notification and `unregister_push_device` stops push delivery to a device, and both are flagged `destructiveHint: true` so annotation-aware clients prompt first.
+
+### How do I stop getting email or push for one kind of notification?
+Call `get_preferences` to see the current matrix, then `set_preferences` with only the pairs to change, for example `{ "categories": { "social": { "email": false } } }`. The categories are `sales`, `purchases`, `social`, `irl`, `alerts`, `creations` and `account`, and the channels are `in_app`, `push`, `email` and `telegram`. The `in_app` channel for `account` is locked on, so security notices always reach the inbox.
+
+### How do I register a browser for Web Push?
+Pass the result of the browser's `pushManager.subscribe().toJSON()` to `register_push_device` as `subscription`, with an `endpoint` and `keys.p256dh` and `keys.auth`. Re-registering the same endpoint updates it rather than duplicating it. Whether a category then delivers by push is still decided by `set_preferences`.
+
+### What should I do about a `missing_credential` or a 401 error?
+`missing_credential` means no `THREE_WS_API_KEY` (or alias) is set in the environment the client launches the server with, so set it and restart the client. A 401 in an `upstream_error` means the key or token was rejected, so create a fresh key in the three.ws dashboard.
+
 ## Related
 
 - [`@three-ws/brain-mcp`](https://www.npmjs.com/package/@three-ws/brain-mcp) — the three.ws multi-provider LLM router over MCP.
@@ -307,42 +330,3 @@ Reads are always safe to retry. The writes are idempotent by design (`mark_read`
     <a href="https://three.ws">Website</a> · <a href="https://three.ws/changelog">Changelog</a> · <a href="https://github.com/nirholas/three.ws">GitHub</a>
   </sub>
 </p>
-
-<!-- three.ws:growth -->
-## Support the project
-
-If push-notifications-mcp saves you time, **[star it on GitHub](https://github.com/nirholas/push-notifications-mcp)**. Stars are how other developers and AI agents find the repositories worth trusting, and they cost you one click.
-
-Know someone who would use it? [Post on X](https://twitter.com/intent/tweet?text=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events&url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp) · [Share on Bluesky](https://bsky.app/intent/compose?text=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events%20https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp) · [Share on LinkedIn](https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp) · [Submit to Hacker News](https://news.ycombinator.com/submitlink?u=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp&t=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events) · [Share on Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fpush-notifications-mcp&title=push-notifications-mcp%3A%20Read%20and%20manage%20your%20three.ws%20notification%20inbox%20from%20any%20AI%20agent%3A%20list%20inbound%20events)
-
-## Built for AI agents too
-
-Coding agents and LLM tooling can read this repo directly: [AGENTS.md](./AGENTS.md), [llms.txt](./llms.txt), [llms-full.txt](./llms-full.txt). Point an agent at `https://github.com/nirholas/push-notifications-mcp` and it has the context it needs.
-
-## More from the same author
-
-- [All repositories by nirholas](https://github.com/nirholas/nirholas#readme): the full catalog, grouped by topic
-- [three.ws](https://three.ws): the platform for 3D AI agents with Solana wallets, a skill marketplace and x402 payments
-- Questions or ideas: [open an issue](https://github.com/nirholas/push-notifications-mcp/issues) or [start a discussion](https://github.com/nirholas/push-notifications-mcp/discussions)
-
-## Contributors
-
-[![Contributors](https://contrib.rocks/image?repo=nirholas/push-notifications-mcp)](https://github.com/nirholas/push-notifications-mcp/graphs/contributors)
-
-## Star history
-
-[![Star History Chart](https://api.star-history.com/svg?repos=nirholas/push-notifications-mcp&type=Date)](https://www.star-history.com/#nirholas/push-notifications-mcp&Date)
-
-<!-- /three.ws:growth -->
-
-<!-- three.ws:ecosystem -->
-## Part of three.ws
-
-[three.ws](https://three.ws) is a platform for 3D AI agents with Solana wallets: avatars, a skill marketplace, x402 payments and more than seventy MCP servers. `@three-ws/notifications-mcp` is one package from it.
-
-- Documentation site: https://nirholas.github.io/push-notifications-mcp/
-- npm: https://www.npmjs.com/package/@three-ws/notifications-mcp
-- Canonical source: https://github.com/nirholas/three.ws (this repository is a generated mirror of `packages/notifications-mcp`)
-- Agent-readable summary: [llms.txt](./llms.txt) and [AGENTS.md](./AGENTS.md)
-- Issues and ideas: https://github.com/nirholas/push-notifications-mcp/issues
-<!-- /three.ws:ecosystem -->
